@@ -24,32 +24,73 @@ function guardarCarrito(carrito) {
   actualizarContadorCarrito();
 }
 
+function vaciarCarrito() {
+  guardarCarrito([]);
+  renderizarCarritoPagina();
+}
+
 function actualizarContadorCarrito() {
   const totalItems = obtenerCarrito().reduce((acc, item) => acc + item.cantidad, 0);
-  document.querySelectorAll("[data-cart-count], #cart-count, .cart-count").forEach((el) => {
+  document.querySelectorAll(".js-cart-count, [data-cart-count], #cart-count, .cart-count").forEach((el) => {
     el.textContent = totalItems;
   });
 }
 
-function actualizarBarraUsuario() {
+function cerrarSesionUsuario(e) {
+  if (e) e.preventDefault();
+  if (typeof API !== "undefined") API.cerrarSesion();
+  actualizarInterfazSesion();
+  window.location.href = "index.html";
+}
+
+function actualizarInterfazSesion() {
   const usuario = typeof API !== "undefined" ? API.obtenerSesion() : null;
-  const userSlots = document.querySelectorAll("[data-user-status], #user-status");
-  userSlots.forEach((slot) => {
-    if (usuario) {
-      slot.innerHTML = `Hola, <strong>${usuario.nombre}</strong> (<a href="#" id="btn-cerrar-sesion">Salir</a>)`;
-    } else {
-      slot.innerHTML = `<a href="login.html">Iniciar sesión</a>`;
-    }
+
+  document.querySelectorAll("#menu a[href='login.html'], #menu a[href='registro.html'], #categorias a[href='login.html'], #categorias a[href='registro.html']").forEach((link) => {
+    const li = link.closest("li");
+    if (li) li.style.display = usuario ? "none" : "";
   });
 
-  const btnSalir = document.getElementById("btn-cerrar-sesion");
-  if (btnSalir) {
-    btnSalir.addEventListener("click", (e) => {
-      e.preventDefault();
-      API.cerrarSesion();
-      actualizarBarraUsuario();
-      window.location.href = "index.html";
-    });
+  document.querySelectorAll("a.btn-dorado[href='login.html'], a.btn-dorado[href='registro.html']").forEach((btn) => {
+    btn.style.display = usuario ? "none" : "";
+  });
+
+  const menuUl = document.querySelector("#menu ul");
+  if (menuUl) {
+    let liSalir = document.getElementById("menu-item-salir");
+    if (usuario) {
+      if (!liSalir) {
+        liSalir = document.createElement("li");
+        liSalir.id = "menu-item-salir";
+        liSalir.innerHTML = `<a href="#" id="menuBtnSalir">Salir (${usuario.nombre.split(" ")[0]})</a>`;
+        menuUl.appendChild(liSalir);
+        document.getElementById("menuBtnSalir").addEventListener("click", cerrarSesionUsuario);
+      }
+    } else if (liSalir) {
+      liSalir.remove();
+    }
+  }
+
+  const sidebarCuenta = document.getElementById("estadoCuentaSidebar");
+  if (sidebarCuenta) {
+    if (usuario) {
+      sidebarCuenta.innerHTML = `
+        <p style="padding: 8px 12px; margin: 0;">
+          Sesion activa:<br />
+          <strong>${usuario.nombre}</strong><br />
+          <small>${usuario.correo}</small><br /><br />
+          <button type="button" id="sidebarBtnSalir" class="btn-dorado">Salir</button>
+        </p>
+      `;
+      document.getElementById("sidebarBtnSalir").addEventListener("click", cerrarSesionUsuario);
+    } else {
+      sidebarCuenta.innerHTML = `
+        <p style="padding: 8px 12px; margin: 0;">
+          No has iniciado sesion.<br />
+          <a href="login.html">Iniciar sesion</a> o <a href="registro.html">Crear cuenta</a>
+        </p>
+      `;
+    }
   }
 }
 
@@ -84,51 +125,17 @@ function agregarAlCarrito(codigo) {
     });
   }
   guardarCarrito(carrito);
-  alert(`Se agregó "${producto.nombre}" a tu pedido.`);
-}
-
-function renderizarCatalogoPagina() {
-  const contenedor = document.querySelector("[data-productos-grid], #productos-grid, .productos-grid");
-  if (!contenedor) return;
-
-  const categoriaPagina = contenedor.getAttribute("data-categoria") || "Todos";
-  const filtrados = categoriaPagina === "Todos"
-    ? productosCache
-    : productosCache.filter((p) => p.categoria.toLowerCase() === categoriaPagina.toLowerCase());
-
-  contenedor.innerHTML = filtrados.map((p) => `
-    <article class="producto-card">
-      <img src="${p.img}" alt="${p.nombre}">
-      <h3>${p.nombre}</h3>
-      <p>${p.descripcion || ""}</p>
-      <p class="precio">$${Number(p.precio).toFixed(2)} MXN</p>
-      <button type="button" class="btn-agregar" data-codigo="${p.codigo}">Agregar al carrito</button>
-    </article>
-  `).join("");
-
-  contenedor.querySelectorAll(".btn-agregar").forEach((btn) => {
-    btn.addEventListener("click", () => agregarAlCarrito(btn.getAttribute("data-codigo")));
-  });
-}
-
-function enlazarBotonesEstaticos() {
-  document.querySelectorAll("[data-add-to-cart], [data-codigo]").forEach((btn) => {
-    if (btn.classList.contains("btn-agregar")) return;
-    btn.addEventListener("click", () => {
-      const codigo = btn.getAttribute("data-add-to-cart") || btn.getAttribute("data-codigo");
-      agregarAlCarrito(codigo);
-    });
-  });
+  alert(`Se agregó "${producto.nombre}" al carrito.`);
 }
 
 function renderizarCarritoPagina() {
-  const lista = document.querySelector("#lista-carrito, [data-cart-items]");
-  const totalEl = document.querySelector("#total-carrito, [data-cart-total]");
+  const lista = document.getElementById("areaCarrito") || document.querySelector("#lista-carrito, [data-cart-items]");
+  const totalEl = document.getElementById("totalCarrito") || document.querySelector("#total-carrito, [data-cart-total]");
   if (!lista) return;
 
   const carrito = obtenerCarrito();
   if (carrito.length === 0) {
-    lista.innerHTML = "<p>Tu carrito está vacío. Agrega productos desde el menú.</p>";
+    lista.innerHTML = "<p>Tu carrito está vacío. Agrega productos desde Bebidas, Alimentos o Postres.</p>";
     if (totalEl) totalEl.textContent = "$0.00 MXN";
     return;
   }
@@ -138,10 +145,10 @@ function renderizarCarritoPagina() {
     const sub = item.precio * item.cantidad;
     total += sub;
     return `
-      <div class="carrito-item">
+      <div class="carrito-item" style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #d8e2dc;">
         <span><strong>${item.nombre}</strong> x${item.cantidad}</span>
         <span>$${sub.toFixed(2)} MXN</span>
-        <button type="button" data-remove-idx="${idx}">Quitar</button>
+        <button type="button" class="btn-dorado" data-remove-idx="${idx}">Quitar</button>
       </div>
     `;
   }).join("");
@@ -160,97 +167,122 @@ function renderizarCarritoPagina() {
 }
 
 function configurarFormularios() {
-  const formRegistro = document.querySelector("#form-registro, form[data-form='registro']");
+  const formRegistro = document.getElementById("formCrearCuenta");
   if (formRegistro) {
     formRegistro.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nombre = formRegistro.querySelector("[name='nombre']")?.value || "";
-      const correo = formRegistro.querySelector("[name='correo']")?.value || "";
-      const password = formRegistro.querySelector("[name='password']")?.value || "";
+      const nombre = document.getElementById("regNombre")?.value.trim() || "";
+      const correo = document.getElementById("regCorreo")?.value.trim() || "";
+      const password = document.getElementById("regPass")?.value || "";
+      const password2 = document.getElementById("regPass2")?.value || "";
+      const msg = document.getElementById("msgCuenta");
+
+      if (password !== password2) {
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">Las contraseñas no coinciden.</p>`;
+        return;
+      }
+
       try {
         await API.registrarUsuario({ nombre, correo, password });
-        alert("Cuenta registrada en MongoDB Atlas correctamente.");
-        window.location.href = "index.html";
+        if (msg) msg.innerHTML = `<p style="color:#006241;">Cuenta creada correctamente. Redirigiendo...</p>`;
+        actualizarInterfazSesion();
+        setTimeout(() => { window.location.href = "index.html"; }, 800);
       } catch (err) {
-        alert(err.message);
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">${err.message}</p>`;
+        else alert(err.message);
       }
     });
   }
 
-  const formLogin = document.querySelector("#form-login, form[data-form='login']");
+  const formLogin = document.getElementById("formIniciarSesion");
   if (formLogin) {
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const correo = formLogin.querySelector("[name='correo']")?.value || "";
-      const password = formLogin.querySelector("[name='password']")?.value || "";
+      const correo = document.getElementById("logCorreo")?.value.trim() || "";
+      const password = document.getElementById("logPass")?.value || "";
+      const msg = document.getElementById("msgLogin");
+
       try {
         await API.iniciarSesion({ correo, password });
-        alert("Sesión iniciada correctamente.");
-        window.location.href = "index.html";
+        if (msg) msg.innerHTML = `<p style="color:#006241;">Sesión iniciada. Redirigiendo...</p>`;
+        actualizarInterfazSesion();
+        setTimeout(() => { window.location.href = "index.html"; }, 800);
       } catch (err) {
-        alert(err.message);
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">${err.message}</p>`;
+        else alert(err.message);
       }
     });
   }
 
-  const formPedido = document.querySelector("#form-pedido, form[data-form='pedido'], #btn-confirmar-pedido");
+  const selectModalidad = document.getElementById("pedidoModalidad");
+  const filaDireccion = document.getElementById("filaDireccion");
+  if (selectModalidad && filaDireccion) {
+    selectModalidad.addEventListener("change", () => {
+      filaDireccion.style.display = selectModalidad.value === "Domicilio" ? "block" : "none";
+    });
+  }
+
+  const formPedido = document.getElementById("formConfirmarPedido");
   if (formPedido) {
-    const ejecutarPedido = async (e) => {
-      if (e) e.preventDefault();
+    formPedido.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("msgPedido");
       const carrito = obtenerCarrito();
       if (carrito.length === 0) {
-        alert("Tu carrito está vacío.");
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">Tu carrito está vacío.</p>`;
         return;
       }
-      const modalidad = document.querySelector("[name='modalidad']:checked")?.value || document.querySelector("[name='modalidad']")?.value || "Pickup";
-      const direccion = document.querySelector("[name='direccion']")?.value || "";
+      const modalidad = document.getElementById("pedidoModalidad")?.value || "Pickup";
+      const direccion = document.getElementById("pedidoDireccion")?.value.trim() || "";
+
       try {
         const pedido = await API.crearPedido({ items: carrito, modalidad, direccion });
         guardarCarrito([]);
         renderizarCarritoPagina();
-        alert(`Pedido confirmado con folio ${pedido.folio}.`);
+        if (msg) msg.innerHTML = `<p style="color:#006241;">Pedido confirmado con folio <strong>${pedido.folio}</strong>.</p>`;
       } catch (err) {
-        alert(err.message);
-      }
-    };
-
-    if (formPedido.tagName === "FORM") {
-      formPedido.addEventListener("submit", ejecutarPedido);
-    } else {
-      formPedido.addEventListener("click", ejecutarPedido);
-    }
-  }
-
-  const formReserva = document.querySelector("#form-reservacion, form[data-form='reservacion']");
-  if (formReserva) {
-    formReserva.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nombre = formReserva.querySelector("[name='nombre']")?.value || "";
-      const fecha = formReserva.querySelector("[name='fecha']")?.value || "";
-      const personas = formReserva.querySelector("[name='personas']")?.value || 1;
-      try {
-        const reserva = await API.crearReservacion({ nombre, fecha, personas });
-        alert(`Reservación confirmada para ${reserva.nombre} el ${reserva.fecha}.`);
-        formReserva.reset();
-      } catch (err) {
-        alert(err.message);
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">${err.message}</p>`;
+        else alert(err.message);
       }
     });
   }
 
-  const formContacto = document.querySelector("#form-contacto, form[data-form='contacto']");
+  const formReserva = document.getElementById("formReservacion");
+  if (formReserva) {
+    formReserva.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("resNombre")?.value.trim() || "";
+      const fecha = document.getElementById("resFecha")?.value || "";
+      const personas = document.getElementById("resPersonas")?.value || 2;
+      const msg = document.getElementById("msgReservacion");
+
+      try {
+        const reserva = await API.crearReservacion({ nombre, fecha, personas });
+        if (msg) msg.innerHTML = `<p style="color:#006241;">Reservación confirmada para <strong>${reserva.nombre}</strong> el ${reserva.fecha}.</p>`;
+        formReserva.reset();
+      } catch (err) {
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">${err.message}</p>`;
+        else alert(err.message);
+      }
+    });
+  }
+
+  const formContacto = document.getElementById("formContacto");
   if (formContacto) {
     formContacto.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nombre = formContacto.querySelector("[name='nombre']")?.value || "";
-      const correo = formContacto.querySelector("[name='correo']")?.value || "";
-      const mensaje = formContacto.querySelector("[name='mensaje']")?.value || "";
+      const nombre = (document.getElementById("conNombre") || formContacto.querySelector("input[type='text']"))?.value.trim() || "";
+      const correo = (document.getElementById("conCorreo") || formContacto.querySelector("input[type='email']"))?.value.trim() || "";
+      const mensaje = (document.getElementById("conMensaje") || formContacto.querySelector("textarea"))?.value.trim() || "";
+      const msg = document.getElementById("msgContacto");
+
       try {
         await API.enviarMensaje({ nombre, correo, mensaje });
-        alert("Mensaje enviado correctamente.");
+        if (msg) msg.innerHTML = `<p style="color:#006241;">Mensaje enviado correctamente.</p>`;
         formContacto.reset();
       } catch (err) {
-        alert(err.message);
+        if (msg) msg.innerHTML = `<p style="color:#b00020;">${err.message}</p>`;
+        else alert(err.message);
       }
     });
   }
@@ -258,10 +290,8 @@ function configurarFormularios() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   actualizarContadorCarrito();
-  actualizarBarraUsuario();
+  actualizarInterfazSesion();
   await cargarProductosDesdeBD();
-  renderizarCatalogoPagina();
-  enlazarBotonesEstaticos();
   renderizarCarritoPagina();
   configurarFormularios();
 });
