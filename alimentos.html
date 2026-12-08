@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "  ">
+<html xmlns= xml:lang="es" lang="es">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="content-language" content="es" />
+    <title>Alimentos - Starbucks Zona Plateada</title>
+    <meta name="description" content="Sitio web academico de Starbucks Zona Plateada, Pachuca, Hidalgo" />
+    <meta name="keywords" content="Starbucks, Zona Plateada, Pachuca, cafe, bebidas, alimentos, postres" />
+    <link rel="icon" type="image/png" href="img/starbuckslogo.png" />
+    <link rel="index" href="./" title="Inicio" />
+    <link rel="stylesheet" media="screen,projection" type="text/css" href="./css/principal.css" />
+</head>
+<body>
+<div id="contenedor">
+    <div id="cabecera">
+        <h1 id="logo">
+            <img src="img/starbuckslogo.png" alt="Logo Starbucks" class="header-logo-img" />
+            <a href="index.html" title="Starbucks Zona Plateada">Starbucks Zona Plateada</a>
+        </h1>
+        <div id="buscador">
+            <form id="formBuscador" action="" method="get">
+                <fieldset>
+                    <legend>Buscador</legend>
+                    <input type="text" id="inputBusqueda" name="busqueda" size="24" placeholder="Buscar en el menu..." />
+                    <input type="submit" name="botonbuscar" value="Buscar" />
+                </fieldset>
+            </form>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bebidas.html">Bebidas</a></li>
+            <li class="seleccionado"><a href="alimentos.html">Alimentos</a></li>
+            <li><a href="postres.html">Postres</a></li>
+            <li><a href="promociones.html">Promociones</a></li>
+            <li><a href="reservaciones.html">Reservaciones</a></li>
+            <li><a href="carrito.html">Carrito (<span class="js-cart-count">0</span>)</a></li>
+            <li><a href="login.html">Iniciar Sesion</a></li>
+            <li><a href="registro.html">Crear Cuenta</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="clear"></div>
+    </div>
+
+    <div id="contenido">
+        <div id="principal">
+            <div id="resultadosBusqueda"></div>
+            <div class="articulo">
+                <h2>Alimentos y Panaderia</h2>
+                <p class="info">
+                    <span class="fecha">Recien Horneados</span>
+                    <span class="categoria"><a href="carrito.html">Ir al Carrito</a></span>
+                </p>
+                <p>Paninis y croissants preparados en barra.</p>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="img/paninitresquesos.png" alt="Panini Tres Quesos" />
+                        <div class="menu-card-title">Panini Tres Quesos</div>
+                        <div class="menu-card-desc">Pan artesanal tostado en barra con mezcla de tres quesos fundidos.</div>
+                        <div class="menu-card-bottom">$96.00 MXN</div>
+                        <button type="button" class="btn-accion" onclick="agregarAlCarrito('ali-1')">Agregar al carrito</button>
+                    </div>
+                    <div class="menu-card">
+                        <img src="img/CroissantdeMantequilla.png" alt="Croissant de Mantequilla" />
+                        <div class="menu-card-title">Croissant de Mantequilla</div>
+                        <div class="menu-card-desc">Hojaldre dorado con mantequilla, crujiente por fuera y suave por dentro.</div>
+                        <div class="menu-card-bottom">$52.00 MXN</div>
+                        <button type="button" class="btn-accion" onclick="agregarAlCarrito('ali-2')">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+
+        <div id="secundario">
+            <h3><a href="curriculum.html">Sobre la Sucursal</a></h3>
+            <div id="sobremi">
+                <img src="img/visita-sucursal.jpg" alt="Visita en Starbucks Zona Plateada" />
+                <p><strong>Alexander Nadales</strong><br />
+                5° APV &bull; CBTIS N° 8<br />
+                Zona Plateada, Pachuca<br />
+                <a href="curriculum.html">Ver curriculum</a></p>
+            </div>
+            <div class="clear"></div>
+
+            <h3>Cuenta de Cliente</h3>
+            <div id="estadoCuentaSidebar"></div>
+            <div class="clear"></div>
+
+            <h3>Registro en Vivo</h3>
+            <div class="widget-digital">
+                VISITAS: <span class="js-visitas">001421</span><br />
+                <span class="js-reloj">lun, 07 dic 2026 - 23:51:00</span>
+            </div>
+            <div class="clear"></div>
+
+            <h3>Secciones</h3>
+            <ul id="categorias">
+                <li><a href="bebidas.html">Bebidas Calientes y Frias</a></li>
+                <li class="seleccionado"><a href="alimentos.html">Alimentos y Panaderia</a></li>
+                <li><a href="postres.html">Postres y Reposteria</a></li>
+                <li><a href="promociones.html">Promociones Zona Plateada</a></li>
+                <li><a href="reservaciones.html">Reservacion de Mesas</a></li>
+                <li><a href="login.html">Iniciar Sesion</a></li>
+                <li><a href="registro.html">Crear Cuenta</a></li>
+                <li><a href="curriculum.html">Curriculum y Ficha</a></li>
+            </ul>
+            <div class="clear"></div>
+
+            <h3>Enlaces</h3>
+            <ul id="enlaces">
+                <li><a href="https://maps.google.com/?q=Starbucks+Zona+Plateada+Pachuca" target="_blank" rel="noopener">Ubicacion Zona Plateada</a></li>
+                <li><a href="https://www.starbucks.com.mx/" target="_blank" rel="noopener">Starbucks Mexico</a></li>
+                <li><a href="contacto.html">Contacto Directo</a></li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="pie">
+        <p id="copyright">&copy; 2026 Starbucks Zona Plateada &bull; Camino Real de la Plata 100 Local 501, Pachuca, Hgo. &bull; <a href="curriculum.html">Alexander Nadales Martinez (5° APV)</a></p>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "  ">
+<html xmlns= xml:lang="es" lang="es">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="content-language" content="es" />
+    <title>Contacto - Starbucks Zona Plateada</title>
+    <meta name="description" content="Sitio web academico de Starbucks Zona Plateada, Pachuca, Hidalgo" />
+    <meta name="keywords" content="Starbucks, Zona Plateada, Pachuca, cafe, bebidas, alimentos, postres" />
+    <link rel="icon" type="image/png" href="img/starbuckslogo.png" />
+    <link rel="index" href="./" title="Inicio" />
+    <link rel="stylesheet" media="screen,projection" type="text/css" href="./css/principal.css" />
+</head>
+<body>
+<div id="contenedor">
+    <div id="cabecera">
+        <h1 id="logo">
+            <img src="img/starbuckslogo.png" alt="Logo Starbucks" class="header-logo-img" />
+            <a href="index.html" title="Starbucks Zona Plateada">Starbucks Zona Plateada</a>
+        </h1>
+        <div id="buscador">
+            <form id="formBuscador" action="" method="get">
+                <fieldset>
+                    <legend>Buscador</legend>
+                    <input type="text" id="inputBusqueda" name="busqueda" size="24" placeholder="Buscar en el menu..." />
+                    <input type="submit" name="botonbuscar" value="Buscar" />
+                </fieldset>
+            </form>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="menu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="bebidas.html">Bebidas</a></li>
+            <li><a href="alimentos.html">Alimentos</a></li>
+            <li><a href="postres.html">Postres</a></li>
+            <li><a href="promociones.html">Promociones</a></li>
+            <li><a href="reservaciones.html">Reservaciones</a></li>
+            <li><a href="carrito.html">Carrito (<span class="js-cart-count">0</span>)</a></li>
+            <li><a href="login.html">Iniciar Sesion</a></li>
+            <li><a href="registro.html">Crear Cuenta</a></li>
+            <li class="seleccionado"><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <div class="clear"></div>
+    </div>
+
+    <div id="contenido">
+        <div id="principal">
+            <div id="resultadosBusqueda"></div>
+            <div class="articulo">
+                <h2>Contacto Directo</h2>
+                <p class="info">
+                    <span class="fecha">Camino Real de la Plata 100</span>
+                    <span class="categoria"><a href="curriculum.html">Curriculum</a></span>
+                </p>
+                <form id="formContacto">
+                    <div class="campo-form">
+                        <label for="conNombre">Nombre *</label>
+                        <input type="text" id="conNombre" required />
+                    </div>
+                    <div class="campo-form">
+                        <label for="conCorreo">Correo electronico *</label>
+                        <input type="email" id="conCorreo" required />
+                    </div>
+                    <div class="campo-form">
+                        <label for="conMensaje">Mensaje *</label>
+                        <textarea id="conMensaje" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-accion">Enviar Mensaje</button>
+                </form>
+                <div id="msgContacto"></div>
+            </div>
+            <div class="clear"></div>
+        </div>
+
+        <div id="secundario">
+            <h3><a href="curriculum.html">Sobre la Sucursal</a></h3>
+            <div id="sobremi">
+                <img src="img/visita-sucursal.jpg" alt="Visita en Starbucks Zona Plateada" />
+                <p><strong>Alexander Nadales</strong><br />
+                5° APV &bull; CBTIS N° 8<br />
+                Zona Plateada, Pachuca<br />
+                <a href="curriculum.html">Ver curriculum</a></p>
+            </div>
+            <div class="clear"></div>
+
+            <h3>Cuenta de Cliente</h3>
+            <div id="estadoCuentaSidebar"></div>
+            <div class="clear"></div>
+
+            <h3>Registro en Vivo</h3>
+            <div class="widget-digital">
+                VISITAS: <span class="js-visitas">001421</span><br />
+                <span class="js-reloj">lun, 07 dic 2026 - 23:51:00</span>
+            </div>
+            <div class="clear"></div>
+
+            <h3>Secciones</h3>
+            <ul id="categorias">
+                <li><a href="bebidas.html">Bebidas Calientes y Frias</a></li>
+                <li><a href="alimentos.html">Alimentos y Panaderia</a></li>
+                <li><a href="postres.html">Postres y Reposteria</a></li>
+                <li><a href="promociones.html">Promociones Zona Plateada</a></li>
+                <li><a href="reservaciones.html">Reservacion de Mesas</a></li>
+                <li><a href="login.html">Iniciar Sesion</a></li>
+                <li><a href="registro.html">Crear Cuenta</a></li>
+                <li><a href="curriculum.html">Curriculum y Ficha</a></li>
+            </ul>
+            <div class="clear"></div>
+
+            <h3>Enlaces</h3>
+            <ul id="enlaces">
+                <li><a href="https://maps.google.com/?q=Starbucks+Zona+Plateada+Pachuca" target="_blank" rel="noopener">Ubicacion Zona Plateada</a></li>
+                <li><a href="https://www.starbucks.com.mx/" target="_blank" rel="noopener">Starbucks Mexico</a></li>
+                <li><a href="contacto.html">Contacto Directo</a></li>
+            </ul>
+            <div class="clear"></div>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="pie">
+        <p id="copyright">&copy; 2026 Starbucks Zona Plateada &bull; Camino Real de la Plata 100 Local 501, Pachuca, Hgo. &bull; <a href="curriculum.html">Alexander Nadales Martinez (5° APV)</a></p>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
